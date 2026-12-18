@@ -1,0 +1,237 @@
+@keyframes logoPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.04) rotate(-1.5deg); }
+    }
+    .yalla-sina-badge {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #2563eb 100%);
+      box-shadow: 0 8px 24px -4px rgba(249, 115, 22, 0.45), inset 0 1px 1px rgba(255,255,255,0.4);
+      animation: logoPulse 3.2s ease-in-out infinite;
+    }
+    .yalla-sina-wordmark {
+      background: linear-gradient(90deg, #ffffff 0%, #fed7aa 48%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .custom-ad-media-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      max-height: 240px;
+    }
+    .custom-ad-media-wrap img,
+    .custom-ad-media-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .custom-ad-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.45) 55%, rgba(15,23,42,0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+      pointer-events: none;
+    }
+
+    body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-45px) scale(1.4); opacity: 0; }
+    }
+    .sparkle-particle {
+      position: fixed; pointer-events: none; z-index: 9999;
+      animation: floatSparkle 0.85s ease-out forwards;
+    }
+    .ad-slot-box {
+      background: #f8fafc;
+      border: 1px dashed #64748b;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      margin: 8px 0;
+    }
+    .ad-slot-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    #printable-invoice-area,
+    #printable-invoice-area * {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #000000 !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      box-shadow: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #printable-invoice-area table {
+      border-collapse: collapse !important;
+      border: 1.5px solid #000000 !important;
+    }
+    #printable-invoice-area th,
+    #printable-invoice-area td {
+      border: 1px solid #000000 !important;
+      font-weight: 700 !important;
+    }
+    #printable-invoice-area th { font-weight: 900 !important; }
+
+    @page {
+      size: 65mm auto;
+      margin: 0mm;
+    }
+    .yalla-sina-circle-mark {
+      width: 14mm;
+      height: 14mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media print {
+      html, body {
+        width: 65mm !important;
+        max-width: 65mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        display: block !important;
+      }
+      /* إخفاء كل عناصر الصفحة تماماً من حساب الارتفاع حتى لا تُطبع صفحات إضافية */
+      #auth-gateway,
+      #app,
+      .no-print,
+      body > div:not(#modal-order-invoice) {
+        display: none !important;
+      }
+      #modal-order-invoice {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        width: 65mm !important;
+        max-width: 65mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      #modal-order-invoice > div {
+        display: block !important;
+        width: 65mm !important;
+        max-width: 65mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      #printable-invoice-area {
+        display: block !important;
+        position: static !important;
+        width: 65mm !important;
+        max-width: 65mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 2mm !important;
+        box-sizing: border-box !important;
+        font-size: 9px !important;
+        line-height: 1.25 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #printable-invoice-area > * {
+        margin-top: 0 !important;
+        margin-bottom: 4px !important;
+        padding-top: 3px !important;
+        padding-bottom: 3px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #printable-invoice-area h2 {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+      }
+      #printable-invoice-area p,
+      #printable-invoice-area span,
+      #printable-invoice-area div {
+        font-size: 8.5px !important;
+        line-height: 1.25 !important;
+        border-radius: 4px !important;
+      }
+      #printable-invoice-area .grid {
+        gap: 3px !important;
+        padding: 3px !important;
+      }
+      #printable-invoice-area table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        word-wrap: break-word !important;
+        font-size: 8px !important;
+      }
+      #printable-invoice-area th,
+      #printable-invoice-area td {
+        padding: 2px 1.5px !important;
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+      }
+      #printable-invoice-area .yalla-sina-circle-mark {
+        width: 12mm !important;
+        height: 12mm !important;
+      }
+      #inv-receipt-img {
+        max-height: 24mm !important;
+      }
+    }
+
+/* ساعة يلا سينا الرقمية المدمجة في الهيدر */
+.yalla-clock-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: 12px;
+  padding: 5px 10px;
+  direction: ltr;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.yalla-clock-container #clock {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(90deg, #f97316, #2563eb);
+  padding: 2px 8px;
+  border-radius: 7px;
+  letter-spacing: 0.5px;
+  font-family: 'Cairo', 'Segoe UI', sans-serif;
+}
+
+.yalla-clock-container #date {
+  font-size: 10px;
+  font-weight: 700;
+  color: #fed7aa;
+  white-space: nowrap;
+}
